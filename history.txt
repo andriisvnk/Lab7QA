@@ -1,0 +1,21 @@
+# Команди з кількох сеансів лабораторної роботи № 7, згруповані за етапами.
+pytest --version
+ssh -i .keys/client -o UserKnownHostsFile=.keys/hosts 192.0.2.2 iperf3 -s
+iperf3 -c 192.0.2.2 -b 32M -t 4 -i 1
+iperf3 -c 192.0.2.2 -u -b 32M -t 4 -i 1
+head -n 11 client.py
+python3 client.py 192.0.2.2
+python3 client.py 192.0.2.2 --udp
+python3 client.py 192.0.2.2 --rate 12M
+sed -n '11,29p' conftest.py
+tail -n 8 conftest.py
+cat parser.py test_network.py
+pytest -qs --tb=no
+RATE=18M pytest -qs --tb=no --no-summary
+RATE=12M pytest -qs --tb=no --no-summary
+PORT=5202 pytest -qs --tb=no --no-summary
+grep -o 'Connection refused' tcp-32M-5202.json
+tshark -r link.pcap -Y arp -T fields -e _ws.col.Info
+tshark -r link.pcap -Y icmp -T fields \
+  -e ip.src -e ip.dst -e icmp.type -e icmp.ident -e icmp.seq
+python3 -c 'result_list=[1]; list(result_dict)'
